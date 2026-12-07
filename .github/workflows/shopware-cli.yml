@@ -2,6 +2,8 @@ name: shopware-cli
 on:
   pull_request:
   push:
+      branches:
+          - main
 
 permissions:
   contents: write
