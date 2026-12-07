@@ -28,6 +28,12 @@
                 "email": "Aktiv – E-Mail",
                 "email-forced": "Aktiv – E-Mail (erzwungen)",
                 "none": "Inaktiv"
+            },
+            "trusted-devices": {
+                "title": "Vertrauenswürdige Geräte",
+                "count": "Keine | 1 Gerät | {count} Geräte",
+                "revoke": "Alle widerrufen",
+                "revoked": "Alle vertrauenswürdigen Geräte des Kunden wurden widerrufen."
             }
         },
         "dashboard": {

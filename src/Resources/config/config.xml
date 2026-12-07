@@ -42,8 +42,8 @@
             <name>storefrontTrustedDeviceDays</name>
             <label>Trust device for days</label>
             <label lang="de-DE">Gerät vertrauen für Tage</label>
-            <helpText>Customers can skip the second factor on this device for the given number of days. 0 disables the option. Changing the password ends the trust.</helpText>
-            <helpText lang="de-DE">Kunden können den zweiten Faktor auf diesem Gerät für die angegebene Anzahl Tage überspringen. 0 deaktiviert die Option. Eine Passwortänderung beendet das Vertrauen.</helpText>
+            <helpText>Customers can skip the second factor on this device for the given number of days. 0 disables the option. Changing the password, turning 2FA off or switching the method ends the trust.</helpText>
+            <helpText lang="de-DE">Kunden können den zweiten Faktor auf diesem Gerät für die angegebene Anzahl Tage überspringen. 0 deaktiviert die Option. Passwortänderung, Deaktivieren der 2FA oder Wechsel der Methode beenden das Vertrauen.</helpText>
             <min>0</min>
             <defaultValue>30</defaultValue>
         </input-field>

@@ -53,6 +53,19 @@
                 "active": "Votre compte est protégé par des codes envoyés par e-mail.",
                 "forced": "Cette boutique exige l'authentification à deux facteurs pour tous les clients.",
                 "app-hint": "Une application d'authentification pourrait être plus sûre, car elle ne dépend pas de votre boîte e-mail."
+            },
+            "trusted-devices": {
+                "title": "Appareils de confiance",
+                "description": "Sur ces appareils, vous n'avez pas besoin de saisir de code lors de la connexion. Supprimez les appareils que vous ne reconnaissez pas ou que vous n'utilisez plus, et changez votre mot de passe si vous trouvez un appareil inconnu.",
+                "empty": "Vous ne faites actuellement confiance à aucun appareil. Vous pouvez choisir de faire confiance à un appareil lors de la connexion.",
+                "browser-on-os": "%browser% sur %os%",
+                "unknown": "Appareil inconnu",
+                "current": "Cet appareil",
+                "details": "De confiance depuis le %createdAt% · dernière utilisation %lastUsedAt% · valable jusqu'au %expiresAt%",
+                "remove": "Supprimer",
+                "remove-all": "Supprimer tous les appareils",
+                "removed": "L'appareil a été supprimé. Un code sera de nouveau demandé lors de la prochaine connexion sur celui-ci.",
+                "removed-all": "Tous les appareils ont été supprimés. Un code sera de nouveau demandé lors de la prochaine connexion sur chaque appareil."
             }
         }
     }

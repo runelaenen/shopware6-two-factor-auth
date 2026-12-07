@@ -27,5 +27,23 @@
             </mt-button>
         </dd>
         {% endblock %}
+
+        {% block sw_customer_base_metadata_2fa_trusted_devices_label %}
+        <dt class="sw-customer-base-info__label">
+            {{ $tc('tinect-2fa.customer.trusted-devices.title') }}
+        </dt>
+        {% endblock %}
+
+        {% block sw_customer_base_metadata_2fa_trusted_devices_content %}
+        <dd class="sw-customer-base__label-is-active">
+            {{ $tc('tinect-2fa.customer.trusted-devices.count', trustedDeviceCount, { count: trustedDeviceCount }) }}
+            <mt-button
+                v-if="customerEditMode && trustedDeviceCount > 0"
+                @click="revokeTrustedDevices"
+            >
+                {{ $tc('tinect-2fa.customer.trusted-devices.revoke') }}
+            </mt-button>
+        </dd>
+        {% endblock %}
     </sw-description-list>
 {% endblock %}

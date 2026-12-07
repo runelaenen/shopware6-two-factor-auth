@@ -9,6 +9,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Tinect\TwoFactorAuth\Service\ConfigurationService;
 use Tinect\TwoFactorAuth\Service\CustomerMethodResolver;
+use Tinect\TwoFactorAuth\Service\TrustedDeviceService;
 
 #[AutoconfigureTag(name: 'kernel.event_subscriber')]
 readonly class AccountProfilePageSubscriber implements EventSubscriberInterface
@@ -16,6 +17,7 @@ readonly class AccountProfilePageSubscriber implements EventSubscriberInterface
     public function __construct(
         private CustomerMethodResolver $methodResolver,
         private ConfigurationService $configurationService,
+        private TrustedDeviceService $trustedDeviceService,
     ) {
     }
 
@@ -36,6 +38,8 @@ readonly class AccountProfilePageSubscriber implements EventSubscriberInterface
             'enabled' => $method !== null,
             'method' => $method,
             'forced' => $this->configurationService->isStorefrontForced($context->getSalesChannelId()),
+            'trustedDeviceDays' => $this->configurationService->getStorefrontTrustedDeviceDays($context->getSalesChannelId()),
+            'trustedDevices' => $customer === null ? [] : $this->trustedDeviceService->getDevices($customer->getId(), $event->getRequest()),
         ]);
     }
 }

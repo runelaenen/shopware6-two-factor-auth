@@ -156,7 +156,7 @@ class StorefrontTwoFactorAuthController extends StorefrontController
         $customer = $context->getCustomer();
         $days = $this->configurationService->getStorefrontTrustedDeviceDays($context->getSalesChannelId());
         if ($trustDevice && $days > 0 && $customer !== null) {
-            $response->headers->setCookie($this->trustedDeviceService->createCookie($customer->getId(), $days));
+            $response->headers->setCookie($this->trustedDeviceService->trust($request, $customer->getId(), $days));
         }
 
         return $response;

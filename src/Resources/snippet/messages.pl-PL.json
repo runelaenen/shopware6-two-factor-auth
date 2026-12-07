@@ -53,6 +53,19 @@
                 "active": "Twoje konto jest chronione kodami wysyłanymi e-mailem.",
                 "forced": "Ten sklep wymaga uwierzytelniania dwuskładnikowego dla wszystkich klientów.",
                 "app-hint": "Aplikacja uwierzytelniająca może być bezpieczniejsza, ponieważ nie zależy od Twojej skrzynki e-mail."
+            },
+            "trusted-devices": {
+                "title": "Zaufane urządzenia",
+                "description": "Na tych urządzeniach nie musisz wpisywać kodu podczas logowania. Usuń urządzenia, których nie rozpoznajesz lub których już nie używasz, a w przypadku nieznanego urządzenia zmień hasło.",
+                "empty": "Obecnie nie ufasz żadnemu urządzeniu. Podczas logowania możesz wybrać, aby zaufać urządzeniu.",
+                "browser-on-os": "%browser% w systemie %os%",
+                "unknown": "Nieznane urządzenie",
+                "current": "To urządzenie",
+                "details": "Zaufane od %createdAt% · ostatnio używane %lastUsedAt% · ważne do %expiresAt%",
+                "remove": "Usuń",
+                "remove-all": "Usuń wszystkie urządzenia",
+                "removed": "Urządzenie zostało usunięte. Przy następnym logowaniu na nim ponownie wymagany będzie kod.",
+                "removed-all": "Wszystkie urządzenia zostały usunięte. Przy następnym logowaniu na każdym urządzeniu ponownie wymagany będzie kod."
             }
         }
     }

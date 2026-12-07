@@ -28,6 +28,12 @@
                 "email": "Active – e-mail",
                 "email-forced": "Active – e-mail (enforced)",
                 "none": "Inactive"
+            },
+            "trusted-devices": {
+                "title": "Trusted devices",
+                "count": "None | 1 device | {count} devices",
+                "revoke": "Revoke all",
+                "revoked": "All trusted devices of the customer have been revoked."
             }
         },
         "dashboard": {

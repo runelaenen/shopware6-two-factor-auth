@@ -101,6 +101,78 @@
                                 {% endblock %}
                             {% endif %}
                         {% endblock %}
+
+                        {% block page_account_profile_2fa_trusted_devices %}
+                            {% set trustedDevices = page.extensions.tinect2fa.trustedDevices %}
+
+                            {% if page.extensions.tinect2fa.enabled and (trustedDevices|length > 0 or page.extensions.tinect2fa.trustedDeviceDays > 0) %}
+                                <div class="account-profile-2fa-trusted-devices">
+                                    {% block page_account_profile_2fa_trusted_devices_title %}
+                                        <div class="h6">{{ "tinect-2fa.account.trusted-devices.title"|trans|sw_sanitize }}</div>
+                                    {% endblock %}
+
+                                    {% if trustedDevices is empty %}
+                                        {% block page_account_profile_2fa_trusted_devices_empty %}
+                                            <p>{{ "tinect-2fa.account.trusted-devices.empty"|trans|sw_sanitize }}</p>
+                                        {% endblock %}
+                                    {% else %}
+                                        {% block page_account_profile_2fa_trusted_devices_description %}
+                                            <p>{{ "tinect-2fa.account.trusted-devices.description"|trans|sw_sanitize }}</p>
+                                        {% endblock %}
+
+                                        {% block page_account_profile_2fa_trusted_devices_list %}
+                                            <ul class="list-group account-profile-2fa-trusted-devices-list">
+                                                {% for device in trustedDevices %}
+                                                    {% block page_account_profile_2fa_trusted_devices_item %}
+                                                        <li class="list-group-item account-profile-2fa-trusted-device">
+                                                            <div class="account-profile-2fa-trusted-device-info">
+                                                                <strong title="{{ device.userAgent }}">
+                                                                    {% if device.browser and device.os %}
+                                                                        {{ "tinect-2fa.account.trusted-devices.browser-on-os"|trans({ '%browser%': device.browser, '%os%': device.os })|striptags }}
+                                                                    {% elseif device.browser or device.os %}
+                                                                        {{ device.browser ?: device.os }}
+                                                                    {% else %}
+                                                                        {{ "tinect-2fa.account.trusted-devices.unknown"|trans|striptags }}
+                                                                    {% endif %}
+                                                                </strong>
+
+                                                                {% if device.current %}
+                                                                    <span class="badge bg-primary">{{ "tinect-2fa.account.trusted-devices.current"|trans|striptags }}</span>
+                                                                {% endif %}
+
+                                                                <small class="d-block text-muted">
+                                                                    {{ "tinect-2fa.account.trusted-devices.details"|trans({
+                                                                        '%createdAt%': device.createdAt|format_date('medium', locale=app.request.locale),
+                                                                        '%lastUsedAt%': device.lastUsedAt|format_datetime('medium', 'short', locale=app.request.locale),
+                                                                        '%expiresAt%': device.expiresAt|format_date('medium', locale=app.request.locale)
+                                                                    })|striptags }}
+                                                                </small>
+                                                            </div>
+
+                                                            <form method="POST" action="{{ path('widgets.tinect-2fa.profile.trusted-device.remove', { deviceId: device.id }) }}">
+                                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                                    {{ "tinect-2fa.account.trusted-devices.remove"|trans|striptags }}
+                                                                </button>
+                                                            </form>
+                                                        </li>
+                                                    {% endblock %}
+                                                {% endfor %}
+                                            </ul>
+                                        {% endblock %}
+
+                                        {% block page_account_profile_2fa_trusted_devices_remove_all %}
+                                            {% if trustedDevices|length > 1 %}
+                                                <form method="POST" action="{{ path('widgets.tinect-2fa.profile.trusted-devices.remove') }}">
+                                                    <button type="submit" class="btn btn-outline-danger account-profile-2fa-trusted-devices-remove-all">
+                                                        {{ "tinect-2fa.account.trusted-devices.remove-all"|trans|striptags }}
+                                                    </button>
+                                                </form>
+                                            {% endif %}
+                                        {% endblock %}
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
                     </div>
                 </div>
             {% endblock %}

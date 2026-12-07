@@ -53,6 +53,19 @@
                 "active": "Ihr Account ist durch Codes per E-Mail gesichert.",
                 "forced": "Dieser Shop erfordert die Zwei-Faktor-Authentifizierung für alle Kunden.",
                 "app-hint": "Eine Authenticator-App könnte sicherer sein, da sie nicht von Ihrem E-Mail-Postfach abhängt."
+            },
+            "trusted-devices": {
+                "title": "Vertrauenswürdige Geräte",
+                "description": "Auf diesen Geräten müssen Sie bei der Anmeldung keinen Code eingeben. Entfernen Sie Geräte, die Sie nicht kennen oder nicht mehr nutzen, und ändern Sie bei einem unbekannten Gerät Ihr Passwort.",
+                "empty": "Sie vertrauen zur Zeit keinem Gerät. Bei der Anmeldung können Sie auswählen, einem Gerät zu vertrauen.",
+                "browser-on-os": "%browser% auf %os%",
+                "unknown": "Unbekanntes Gerät",
+                "current": "Dieses Gerät",
+                "details": "Vertraut seit %createdAt% · zuletzt genutzt %lastUsedAt% · gültig bis %expiresAt%",
+                "remove": "Entfernen",
+                "remove-all": "Alle Geräte entfernen",
+                "removed": "Das Gerät wurde entfernt. Bei der nächsten Anmeldung darauf ist wieder ein Code nötig.",
+                "removed-all": "Alle Geräte wurden entfernt. Bei der nächsten Anmeldung ist auf jedem Gerät wieder ein Code nötig."
             }
         }
     }

@@ -9,6 +9,7 @@ use Shopware\Core\Framework\Plugin;
 use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Tinect\TwoFactorAuth\Service\EmailCodeService;
 use Tinect\TwoFactorAuth\Service\SecretStorage;
+use Tinect\TwoFactorAuth\Service\TrustedDeviceService;
 
 class TinectTwoFactorAuth extends Plugin
 {
@@ -34,6 +35,7 @@ class TinectTwoFactorAuth extends Plugin
         $connection->executeStatement(\sprintf('DROP TABLE IF EXISTS `%s`', SecretStorage::USER_TABLE));
         $connection->executeStatement(\sprintf('DROP TABLE IF EXISTS `%s`', SecretStorage::CUSTOMER_EMAIL_TABLE));
         $connection->executeStatement(\sprintf('DROP TABLE IF EXISTS `%s`', EmailCodeService::CHALLENGE_TABLE));
+        $connection->executeStatement(\sprintf('DROP TABLE IF EXISTS `%s`', TrustedDeviceService::TABLE));
 
         $connection->executeStatement(
             'DELETE `mail_template` FROM `mail_template`

@@ -28,6 +28,12 @@
                 "email": "Actief – e-mail",
                 "email-forced": "Actief – e-mail (verplicht)",
                 "none": "Inactief"
+            },
+            "trusted-devices": {
+                "title": "Vertrouwde apparaten",
+                "count": "Geen | 1 apparaat | {count} apparaten",
+                "revoke": "Alle intrekken",
+                "revoked": "Alle vertrouwde apparaten van de klant zijn ingetrokken."
             }
         },
         "dashboard": {

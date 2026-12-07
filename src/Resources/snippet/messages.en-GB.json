@@ -53,6 +53,19 @@
                 "active": "Your account is protected with codes sent by e-mail.",
                 "forced": "This shop requires two-factor authentication for all customers.",
                 "app-hint": "An authenticator app could be more secure, because it does not depend on your e-mail inbox."
+            },
+            "trusted-devices": {
+                "title": "Trusted devices",
+                "description": "On these devices you don't need to enter a code when logging in. Remove devices you don't recognise or no longer use, and change your password if you find an unknown one.",
+                "empty": "You don't trust any device at the moment. You can choose to trust a device when logging in.",
+                "browser-on-os": "%browser% on %os%",
+                "unknown": "Unknown device",
+                "current": "This device",
+                "details": "Trusted since %createdAt% · last used %lastUsedAt% · valid until %expiresAt%",
+                "remove": "Remove",
+                "remove-all": "Remove all devices",
+                "removed": "The device has been removed. Logging in on it requires a code again.",
+                "removed-all": "All devices have been removed. Logging in requires a code again on every device."
             }
         }
     }

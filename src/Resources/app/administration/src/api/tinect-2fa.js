@@ -41,6 +41,13 @@ export default class Tinect2fa extends ApiService {
         return this.sendRequest('delete', `customer/${customerId}/secret`);
     }
 
+    removeCustomerTrustedDevices(customerId) {
+        return this.sendRequest(
+            'delete',
+            `customer/${customerId}/trusted-devices`
+        );
+    }
+
     getDashboard(path, params = {}) {
         return this.httpClient
             .get(`${this.getApiBasePath()}/dashboard/${path}`, {

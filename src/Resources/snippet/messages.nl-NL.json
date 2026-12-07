@@ -53,6 +53,19 @@
                 "active": "Uw account is beveiligd met codes per e-mail.",
                 "forced": "Deze shop vereist tweestapsverificatie voor alle klanten.",
                 "app-hint": "Een authenticator-app kan veiliger zijn, omdat deze niet afhankelijk is van uw mailbox."
+            },
+            "trusted-devices": {
+                "title": "Vertrouwde apparaten",
+                "description": "Op deze apparaten hoeft u bij het inloggen geen code in te voeren. Verwijder apparaten die u niet herkent of niet meer gebruikt, en wijzig uw wachtwoord als u een onbekend apparaat ziet.",
+                "empty": "U vertrouwt momenteel geen enkel apparaat. Bij het inloggen kunt u ervoor kiezen een apparaat te vertrouwen.",
+                "browser-on-os": "%browser% op %os%",
+                "unknown": "Onbekend apparaat",
+                "current": "Dit apparaat",
+                "details": "Vertrouwd sinds %createdAt% · laatst gebruikt %lastUsedAt% · geldig tot %expiresAt%",
+                "remove": "Verwijderen",
+                "remove-all": "Alle apparaten verwijderen",
+                "removed": "Het apparaat is verwijderd. Bij de volgende keer inloggen daarop is weer een code nodig.",
+                "removed-all": "Alle apparaten zijn verwijderd. Bij de volgende keer inloggen is op elk apparaat weer een code nodig."
             }
         }
     }

@@ -21,6 +21,7 @@ use Tinect\TwoFactorAuth\Service\SecretStorage;
 use Tinect\TwoFactorAuth\Service\TimebasedOneTimePasswordService;
 use Tinect\TwoFactorAuth\Service\TimebasedOneTimePasswordServiceInterface;
 use Tinect\TwoFactorAuth\Service\TotpVerifier;
+use Tinect\TwoFactorAuth\Service\TrustedDeviceService;
 
 #[AutoconfigureTag(name: 'controller.service_arguments')]
 #[Route(defaults: ['_routeScope' => ['storefront']])]
@@ -40,6 +41,7 @@ class TwoFactorAuthenticationController extends StorefrontController
         private readonly AccountService $accountService,
         private readonly CustomerMethodResolver $methodResolver,
         private readonly TotpVerifier $totpVerifier,
+        private readonly TrustedDeviceService $trustedDeviceService,
     ) {
     }
 
@@ -127,6 +129,7 @@ class TwoFactorAuthenticationController extends StorefrontController
 
         $this->secretStorage->removeCustomerSecret($customer->getId());
         $this->secretStorage->removeCustomerEmail($customer->getId());
+        $this->trustedDeviceService->revokeAll($customer->getId());
 
         $this->addFlash('info', $this->trans('tinect-2fa.account.disabled-2fa'));
 
@@ -157,10 +160,62 @@ class TwoFactorAuthenticationController extends StorefrontController
         // The app is the stronger factor; switching away from it goes through the password-protected disable.
         if ($this->secretStorage->getCustomerSecret($customer->getId()) === null) {
             $this->secretStorage->enableCustomerEmail($customer->getId());
+            $this->trustedDeviceService->revokeAll($customer->getId());
             $this->addFlash('success', $this->trans('tinect-2fa.account.email.enabled'));
         }
 
         return $this->redirectToRoute('frontend.account.profile.page');
+    }
+
+    #[Route(
+        path: '/tinect-2fa/profile/trusted-device/{deviceId}/remove',
+        name: 'widgets.tinect-2fa.profile.trusted-device.remove',
+        defaults: ['XmlHttpRequest' => true],
+        methods: ['POST'],
+    )]
+    public function removeTrustedDevice(string $deviceId, Request $request, SalesChannelContext $salesChannelContext): Response
+    {
+        $customer = $salesChannelContext->getCustomer();
+        if ($customer === null) {
+            $this->addFlash('danger', $this->trans('tinect-2fa.account.error.no-customer'));
+
+            return $this->redirectToRoute('frontend.account.profile.page');
+        }
+
+        $isCurrentDevice = $this->trustedDeviceService->isCurrentDevice($request, $deviceId);
+        $this->trustedDeviceService->revoke($customer->getId(), $deviceId);
+        $this->addFlash('success', $this->trans('tinect-2fa.account.trusted-devices.removed'));
+
+        $response = $this->redirectToRoute('frontend.account.profile.page');
+        if ($isCurrentDevice) {
+            $response->headers->setCookie($this->trustedDeviceService->createClearCookie());
+        }
+
+        return $response;
+    }
+
+    #[Route(
+        path: '/tinect-2fa/profile/trusted-devices/remove',
+        name: 'widgets.tinect-2fa.profile.trusted-devices.remove',
+        defaults: ['XmlHttpRequest' => true],
+        methods: ['POST'],
+    )]
+    public function removeTrustedDevices(SalesChannelContext $salesChannelContext): Response
+    {
+        $customer = $salesChannelContext->getCustomer();
+        if ($customer === null) {
+            $this->addFlash('danger', $this->trans('tinect-2fa.account.error.no-customer'));
+
+            return $this->redirectToRoute('frontend.account.profile.page');
+        }
+
+        $this->trustedDeviceService->revokeAll($customer->getId());
+        $this->addFlash('success', $this->trans('tinect-2fa.account.trusted-devices.removed-all'));
+
+        $response = $this->redirectToRoute('frontend.account.profile.page');
+        $response->headers->setCookie($this->trustedDeviceService->createClearCookie());
+
+        return $response;
     }
 
     #[Route(
@@ -213,6 +268,8 @@ class TwoFactorAuthenticationController extends StorefrontController
 
         $this->secretStorage->setCustomerSecret($customer->getId(), $secret, $timestep);
         $this->secretStorage->removeCustomerEmail($customer->getId());
+        // Devices trusted with the former method must pass the new one once.
+        $this->trustedDeviceService->revokeAll($customer->getId());
         $session->remove(self::SESSION_SETUP_SECRET);
 
         return new JsonResponse(['status' => 'OK']);

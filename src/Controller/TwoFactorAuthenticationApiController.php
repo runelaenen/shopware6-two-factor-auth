@@ -23,6 +23,7 @@ use Tinect\TwoFactorAuth\Service\QrCodeService;
 use Tinect\TwoFactorAuth\Service\SecretStorage;
 use Tinect\TwoFactorAuth\Service\TimebasedOneTimePasswordServiceInterface;
 use Tinect\TwoFactorAuth\Service\TotpVerifier;
+use Tinect\TwoFactorAuth\Service\TrustedDeviceService;
 use Tinect\TwoFactorAuth\Service\UserVerificationTicketService;
 
 #[AutoconfigureTag(name: 'controller.service_arguments')]
@@ -39,6 +40,7 @@ class TwoFactorAuthenticationApiController extends AbstractController
         private readonly SsoService $ssoService,
         private readonly CustomerMethodResolver $customerMethodResolver,
         private readonly TotpVerifier $totpVerifier,
+        private readonly TrustedDeviceService $trustedDeviceService,
     ) {
     }
 
@@ -122,6 +124,7 @@ class TwoFactorAuthenticationApiController extends AbstractController
             'method' => $method,
             // Enforced e-mail codes are no choice of the customer, so there is nothing to remove.
             'forced' => $method === CustomerMethodResolver::METHOD_EMAIL && !$this->secretStorage->hasCustomerEmail($customerId),
+            'trustedDevices' => $this->trustedDeviceService->countDevices($customerId),
         ]);
     }
 
@@ -135,6 +138,20 @@ class TwoFactorAuthenticationApiController extends AbstractController
     {
         $this->secretStorage->removeCustomerSecret($customerId);
         $this->secretStorage->removeCustomerEmail($customerId);
+        $this->trustedDeviceService->revokeAll($customerId);
+
+        return new JsonResponse(['status' => 'OK']);
+    }
+
+    #[Route(
+        path: '/customer/{customerId}/trusted-devices',
+        name: 'api.action.tinect-2fa.customer.trusted-devices.remove',
+        defaults: [PlatformRequest::ATTRIBUTE_ACL => ['customer:update']],
+        methods: ['DELETE'],
+    )]
+    public function removeCustomerTrustedDevices(string $customerId): JsonResponse
+    {
+        $this->trustedDeviceService->revokeAll($customerId);
 
         return new JsonResponse(['status' => 'OK']);
     }

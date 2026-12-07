@@ -28,6 +28,12 @@
                 "email": "Aktywne – e-mail",
                 "email-forced": "Aktywne – e-mail (wymuszone)",
                 "none": "Nieaktywne"
+            },
+            "trusted-devices": {
+                "title": "Zaufane urządzenia",
+                "count": "Brak | 1 urządzenie | {count} urządzeń",
+                "revoke": "Odwołaj wszystkie",
+                "revoked": "Wszystkie zaufane urządzenia klienta zostały odwołane."
             }
         },
         "dashboard": {

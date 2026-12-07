@@ -28,6 +28,12 @@
                 "email": "Active – e-mail",
                 "email-forced": "Active – e-mail (obligatoire)",
                 "none": "Inactive"
+            },
+            "trusted-devices": {
+                "title": "Appareils de confiance",
+                "count": "Aucun | 1 appareil | {count} appareils",
+                "revoke": "Tout révoquer",
+                "revoked": "Tous les appareils de confiance du client ont été révoqués."
             }
         },
         "dashboard": {

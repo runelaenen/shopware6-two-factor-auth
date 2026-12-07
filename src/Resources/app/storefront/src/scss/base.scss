@@ -8,6 +8,24 @@
     gap: $spacer * 0.5;
 }
 
+.account-profile-2fa-trusted-devices {
+    margin-top: $spacer * 1.5;
+    padding-top: $spacer * 1.5;
+    border-top: 1px solid $border-color;
+}
+
+.account-profile-2fa-trusted-devices-list {
+    margin-bottom: $spacer;
+}
+
+.account-profile-2fa-trusted-device {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacer * .5;
+}
+
 .tinect-2fa-setup-step {
     border: 1px solid #008490;
     margin-bottom: $spacer;
